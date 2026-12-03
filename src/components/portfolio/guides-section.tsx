@@ -243,6 +243,16 @@ const guideGroups: { name: string; featured?: boolean; guides: Project[] }[] = [
         demoUrl: 'https://github.com/ImmuneMoon/Transcribing-Videos-with-yt-dlp-and-faster-whisper/raw/main/Transcribing-Videos-with-yt-dlp-and-faster-whisper.pdf',
         demoButtonText: 'Download PDF'
       },
+      {
+        name: 'GPU Transcription with whisper.cpp and Vulkan',
+        description: 'Transcribe audio and video on an AMD or Intel graphics card on Windows by building whisper.cpp with its Vulkan backend, the route for cards that faster-whisper\'s GPU mode doesn\'t cover. Covers the build tools, compiling, downloading a model, and a script that works through a whole folder and skips finished files. On a Radeon RX 9070 XT it ran about 30 times faster than real time.',
+        image: '/images/gpu-transcription-cover.webp',
+        tags: ['whisper.cpp', 'Vulkan', 'CMake', 'PowerShell', 'FFmpeg'],
+        codeUrl: 'https://github.com/ImmuneMoon/GPU-Transcription-with-whisper.cpp-and-Vulkan',
+        codeButtonText: 'Read Guide',
+        demoUrl: 'https://github.com/ImmuneMoon/GPU-Transcription-with-whisper.cpp-and-Vulkan/raw/main/GPU-Transcription-with-whisper.cpp-and-Vulkan.pdf',
+        demoButtonText: 'Download PDF'
+      },
     ],
   },
   {
@@ -394,6 +404,16 @@ const guideGroups: { name: string; featured?: boolean; guides: Project[] }[] = [
     name: 'Move & Upgrade',
     guides: [
       {
+        name: 'Move Windows to a New PC',
+        description: 'One place for every common way to move Windows 10 or 11: cloning to a new drive, moving your drive into a new PC or onto a new motherboard, or starting fresh and bringing your files across. It starts with which route fits and whether your license is allowed to move, then covers saving your BitLocker recovery key, new-motherboard problems and reactivating Windows.',
+        image: '/images/move-windows-cover.webp',
+        tags: ['Windows 10', 'Windows 11', 'BitLocker', 'Windows Activation', 'SSD Migration'],
+        codeUrl: 'https://github.com/ImmuneMoon/Move-Windows-to-a-New-PC',
+        codeButtonText: 'Read Guide',
+        demoUrl: 'https://github.com/ImmuneMoon/Move-Windows-to-a-New-PC/raw/main/Move-Windows-to-a-New-PC.pdf',
+        demoButtonText: 'Download PDF'
+      },
+      {
         name: 'Windows Migration and System Hardening',
         description: 'Migrate Windows from an old hard drive to an NVMe SSD without reinstalling, then optimize, back up, and harden the fresh system. A worked example that adapts to any desktop, covering Secure Boot, TPM, BitLocker, and backups.',
         image: '/images/windows-migration-guide.webp',
@@ -436,6 +456,16 @@ const guideGroups: { name: string; featured?: boolean; guides: Project[] }[] = [
         codeUrl: 'https://github.com/ImmuneMoon/DISM-SFC-CHKDSK-Windows-Repair-Guide',
         codeButtonText: 'Read Guide',
         demoUrl: 'https://github.com/ImmuneMoon/DISM-SFC-CHKDSK-Windows-Repair-Guide/raw/main/DISM-SFC-CHKDSK-Windows-Repair-Guide.pdf',
+        demoButtonText: 'Download PDF'
+      },
+      {
+        name: 'Fix Stuck Windows Update Prompts',
+        description: 'For when Windows Update takes over the screen: a restart reminder whose buttons do nothing, a full-screen setup page, a restart stuck on "Working on updates", or a pop-up that only looks like Windows Update. It starts with the safe way out, without holding the power button, then covers installing the waiting update properly, stopping surprise restarts and fixing updates that keep failing.',
+        image: '/images/windows-update-cover.webp',
+        tags: ['Windows 10', 'Windows 11', 'Windows Update', 'Troubleshooting'],
+        codeUrl: 'https://github.com/ImmuneMoon/Fix-Stuck-Windows-Update-Prompts',
+        codeButtonText: 'Read Guide',
+        demoUrl: 'https://github.com/ImmuneMoon/Fix-Stuck-Windows-Update-Prompts/raw/main/Fix-Stuck-Windows-Update-Prompts.pdf',
         demoButtonText: 'Download PDF'
       },
       {

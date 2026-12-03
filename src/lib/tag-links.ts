@@ -179,6 +179,13 @@ export const TAG_LINKS: Record<string, string> = {
   'FDM': 'https://en.wikipedia.org/wiki/Fused_filament_fabrication',
   'Resin Printing': 'https://en.wikipedia.org/wiki/Stereolithography',
   'Slicers': 'https://en.wikipedia.org/wiki/Slicer_(3D_printing)',
+  // Windows moves and updates, GPU transcription (guides)
+  'BitLocker': 'https://learn.microsoft.com/en-us/windows/security/operating-system-security/data-protection/bitlocker/',
+  'Windows Activation': 'https://support.microsoft.com/en-us/windows/activate-windows-c39005d4-95ee-b91e-b399-2820fda32227',
+  'Windows Update': 'https://learn.microsoft.com/en-us/windows/deployment/update/how-windows-update-works',
+  'whisper.cpp': 'https://github.com/ggml-org/whisper.cpp',
+  'Vulkan': 'https://www.vulkan.org/',
+  'CMake': 'https://cmake.org/documentation/',
   'Documentation': 'https://en.wikipedia.org/wiki/Software_documentation',
   'Technical Writing': 'https://en.wikipedia.org/wiki/Technical_writing',
   'Troubleshooting': 'https://en.wikipedia.org/wiki/Troubleshooting',

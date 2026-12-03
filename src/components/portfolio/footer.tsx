@@ -15,7 +15,7 @@ export function Footer() {
           </p>
           <div className="flex items-center space-x-4">
             <Button size="icon" variant="ghost" asChild>
-              <a href="mailto:hello@fulllion.dev" aria-label="Email">
+              <a href="mailto:fulllion@fulllioncreativeworks.com" aria-label="Email">
                 <Mail className="h-6 w-6" />
               </a>
             </Button>
