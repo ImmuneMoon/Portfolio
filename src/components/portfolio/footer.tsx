@@ -2,6 +2,7 @@ import { Button } from "@/components/ui/button";
 import { Mail } from "lucide-react";
 import { GithubIcon } from "@/components/portfolio/brand-icons";
 import { ScrambleText } from "@/components/portfolio/scramble-text";
+import { COPYRIGHT_PAGE_PATH } from "@/lib/copyright-agent";
 
 export function Footer() {
   return (
@@ -37,8 +38,12 @@ export function Footer() {
             </Button>
           </div>
           <div className="text-sm text-muted-foreground pt-4">
-            © {new Date().getFullYear()} Fulllion Creative Works. All rights reserved.
+            © {new Date().getFullYear()} Fulllion Creative Works, LLC. All rights reserved.
           </div>
+          {/* Link to the designated DMCA agent, which 17 U.S.C. section 512(c)(2) requires the site to make public. */}
+          <a href={COPYRIGHT_PAGE_PATH} className="text-sm text-muted-foreground underline underline-offset-4 hover:text-foreground">
+            Copyright notices
+          </a>
         </div>
       </div>
     </footer>

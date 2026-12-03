@@ -55,6 +55,17 @@ The application will be available at [http://localhost:3000](http://localhost:30
 
 - `src/components/portfolio/` - Contains the core portfolio sections (Header, Hero, Projects, Skills, Guides, Certifications, etc.).
 - `src/app/` - Next.js App Router layout and pages.
+- `src/app/copyright/` - Copyright notices page: the designated DMCA agent (17 U.S.C. section 512(c)(2)) and how to send a notice or counter-notice. Linked from the footer.
+- `src/lib/copyright-agent.ts` - The agent's details as filed with the US Copyright Office (DMCA-1088329). Change them only together with the filing.
+
+## ✅ Checks
+
+```bash
+npm run build
+npm run check:copyright
+```
+
+`check:copyright` reads the built pages and fails if `/copyright` does not show the four agent lines exactly as filed, or if the footer stops linking to it. Its expected values are kept separately in `scripts/check-copyright-page.mjs` on purpose.
 
 ## 📄 License
 
