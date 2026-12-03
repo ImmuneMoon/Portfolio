@@ -194,6 +194,16 @@ const guideGroups: { name: string; featured?: boolean; guides: Project[] }[] = [
     name: 'Developer Tools',
     guides: [
       {
+        name: 'Cloud Run Server with a Custom Domain',
+        description: 'Run a small server of your own, such as a WebSocket server, on Google Cloud Run in the same project as a Firebase site, something Firebase hosting can\'t do. Covers the Google Cloud CLI, keeping a key in Secret Manager without ever printing it, deploying, a custom address through Cloudflare, a budget alert, and the two-Google-accounts snags that cost hours.',
+        image: '/images/cloud-run-cover.webp',
+        tags: ['Cloud Run', 'WebSockets', 'Secret Manager', 'Cloudflare', 'Node.js'],
+        codeUrl: 'https://github.com/ImmuneMoon/Cloud-Run-Server-with-a-Custom-Domain',
+        codeButtonText: 'Read Guide',
+        demoUrl: 'https://github.com/ImmuneMoon/Cloud-Run-Server-with-a-Custom-Domain/raw/main/Cloud-Run-Server-with-a-Custom-Domain.pdf',
+        demoButtonText: 'Download PDF'
+      },
+      {
         name: 'Python and Node Tool Environments on Windows',
         description: 'Set up Python and Node.js on Windows so every tool gets its own tidy space: the Python install manager and the Microsoft Store shortcut that hijacks the python command, a virtual environment per tool, requirements files, npm and Node version managers, and a simple folder layout for personal tools.',
         image: '/images/tool-environments-cover.webp',

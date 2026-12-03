@@ -186,6 +186,10 @@ export const TAG_LINKS: Record<string, string> = {
   'whisper.cpp': 'https://github.com/ggml-org/whisper.cpp',
   'Vulkan': 'https://www.vulkan.org/',
   'CMake': 'https://cmake.org/documentation/',
+  // Cloud Run server (guide)
+  'Cloud Run': 'https://cloud.google.com/run/docs',
+  'WebSockets': 'https://developer.mozilla.org/en-US/docs/Web/API/WebSockets_API',
+  'Secret Manager': 'https://cloud.google.com/secret-manager/docs',
   'Documentation': 'https://en.wikipedia.org/wiki/Software_documentation',
   'Technical Writing': 'https://en.wikipedia.org/wiki/Technical_writing',
   'Troubleshooting': 'https://en.wikipedia.org/wiki/Troubleshooting',
