@@ -2,7 +2,7 @@
 
 import { useState, useRef } from "react";
 import { ProjectCard, type Project, type ProjectLink } from "@/components/portfolio/project-card";
-import { ChevronDown, ChevronUp, Eye } from "lucide-react";
+import { ChevronDown, ChevronUp, Download, Eye, Globe } from "lucide-react";
 import { ChromeIcon } from "@/components/portfolio/brand-icons";
 import { Button } from "@/components/ui/button";
 import {
@@ -46,9 +46,21 @@ const initialProjects: Project[] = [
     description: 'A portable desktop companion for tabletop RPG campaigns. Features linked data maps, hex-grid play maps with tokens and scene art, planners, and peer-to-peer multiplayer so a GM can host and players join with a room code. Players can join from their own copy or a web browser. Built on Electron.',
     image: '/images/waypoint.png',
     tags: ['Electron', 'JavaScript', 'WebRTC', 'P2P', 'Desktop App', 'Inno'],
-    codeUrl: 'https://github.com/ImmuneMoon/Waypoint',
-    demoUrl: 'https://github.com/ImmuneMoon/Waypoint/releases',
-    demoButtonText: 'Download'
+    // Waypoint's own site, not GitHub: the repo is going private and the app downloads only from the site.
+    links: [
+      {
+        url: 'https://waypointvtt.com/',
+        label: 'Website',
+        icon: <Globe className="mr-2 h-4 w-4" />,
+        variant: 'default'
+      },
+      {
+        url: 'https://waypointvtt.com/download',
+        label: 'Download',
+        icon: <Download className="mr-2 h-4 w-4" />,
+        variant: 'secondary'
+      }
+    ] satisfies ProjectLink[]
   },
   {
     name: 'Super Power Options',
