@@ -12,6 +12,8 @@
 //      - shows the LLC line and the contact email, and tells search engines not to index it;
 //      - links Waypoint VTT's and Pocket Tabs' Terms, Privacy and Refunds pages;
 //      - includes no Firebase Analytics (the home page must, so this can't pass by accident).
+//   4. The built home page's footer links the same six policy pages, since Paddle's website
+//      approval needs the site to link them and the reviewer may only open the home page.
 //
 // Run: npm run build, then npm run check:pay   (exits 1 on any failure, logging each step)
 
@@ -23,6 +25,7 @@ const ROOT = process.cwd();
 const PAY_SOURCE_DIR = path.join(ROOT, 'src', 'app', 'pay');
 const BUILT_APP_DIR = path.join(ROOT, '.next', 'server', 'app');
 const PAY_HTML = path.join(BUILT_APP_DIR, 'pay.html');
+const HOME_HTML = path.join(BUILT_APP_DIR, 'index.html');
 // Each route's list of client components, analytics included when its layout renders it.
 const PAY_MANIFEST = path.join(BUILT_APP_DIR, 'pay', 'page_client-reference-manifest.js');
 const HOME_MANIFEST = path.join(BUILT_APP_DIR, '(site)', 'page_client-reference-manifest.js');
@@ -88,6 +91,11 @@ async function checkBuiltPage() {
   const homeManifest = await readBuilt(HOME_MANIFEST);
   check(homeManifest.includes(ANALYTICS_MODULE), 'home page still has Firebase Analytics (so the next check means something)');
   check(!payManifest.includes(ANALYTICS_MODULE), '/pay has no Firebase Analytics');
+
+  // Paddle's reviewer may open the home page rather than /pay, so its footer links them too.
+  console.log('Built home page');
+  const homeHtml = await readBuilt(HOME_HTML);
+  for (const url of POLICY_URLS) check(homeHtml.includes(`href="${url}"`), `footer links ${url}`);
 }
 
 async function main() {

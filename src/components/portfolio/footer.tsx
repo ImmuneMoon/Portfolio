@@ -3,6 +3,7 @@ import { Mail } from "lucide-react";
 import { GithubIcon } from "@/components/portfolio/brand-icons";
 import { ScrambleText } from "@/components/portfolio/scramble-text";
 import { COPYRIGHT_PAGE_PATH } from "@/lib/copyright-agent";
+import { PRODUCT_POLICIES } from "@/lib/paddle-config";
 
 export function Footer() {
   return (
@@ -44,6 +45,20 @@ export function Footer() {
           <a href={COPYRIGHT_PAGE_PATH} className="text-sm text-muted-foreground underline underline-offset-4 hover:text-foreground">
             Copyright notices
           </a>
+          {/* Paddle's website approval needs the site to link the policies of the products it takes payment for (see /pay). */}
+          <div className="space-y-1 text-center text-sm text-muted-foreground">
+            {PRODUCT_POLICIES.map(({ product, links }) => (
+              <p key={product}>
+                {product}:{' '}
+                {links.map((link, i) => (
+                  <span key={link.url}>
+                    {i > 0 && ' · '}
+                    <a className="underline underline-offset-4 hover:text-foreground" href={link.url}>{link.label}</a>
+                  </span>
+                ))}
+              </p>
+            ))}
+          </div>
         </div>
       </div>
     </footer>
