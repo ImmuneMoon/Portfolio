@@ -5,3 +5,19 @@ runConfig:
   # Increase this value if you'd like to automatically spin up
   # more instances in response to increased traffic.
   maxInstances: 1
+
+# Paddle, for the /pay page (src/lib/paddle-config.ts). Fulllion makes the live client-side
+# token in Paddle (Developer tools > Authentication) and uncomments this block with it.
+# Client-side tokens start "live_" and are meant to be public; never put a secret API key
+# ("pdl_...") here. Next.js reads NEXT_PUBLIC_ variables at build time, so BUILD is required.
+# For sandbox testing, put a "test_" token and NEXT_PUBLIC_PADDLE_ENVIRONMENT=sandbox in
+# .env.local instead (git ignores it).
+# env:
+#   - variable: NEXT_PUBLIC_PADDLE_CLIENT_TOKEN
+#     value: live_REPLACE_ME
+#     availability:
+#       - BUILD
+#   - variable: NEXT_PUBLIC_PADDLE_ENVIRONMENT
+#     value: production
+#     availability:
+#       - BUILD
