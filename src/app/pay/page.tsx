@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { COPYRIGHT_PAGE_PATH } from '@/lib/copyright-agent';
-import { LLC_CONTACT_EMAIL, PAY_PAGE_PATH } from '@/lib/paddle-config';
+import { LLC_CONTACT_EMAIL, PAY_PAGE_PATH, PRODUCT_POLICIES } from '@/lib/paddle-config';
 import { PaddleLoader } from './paddle-loader';
 
 /**
@@ -42,10 +42,24 @@ export default function PayPage() {
         </div>
       </main>
       <footer className="border-t py-6">
-        <div className="container mx-auto flex max-w-xl flex-wrap gap-x-4 gap-y-1 px-4 text-sm text-muted-foreground md:px-6">
-          <span>© {new Date().getFullYear()} Fulllion Creative Works, LLC</span>
-          <Link className="underline underline-offset-4 hover:text-foreground" href="/">Home</Link>
-          <Link className="underline underline-offset-4 hover:text-foreground" href={COPYRIGHT_PAGE_PATH}>Copyright notices</Link>
+        <div className="container mx-auto max-w-xl space-y-2 px-4 text-sm text-muted-foreground md:px-6">
+          {/* Each product's own policies: this page only opens their checkouts. */}
+          {PRODUCT_POLICIES.map(({ product, links }) => (
+            <p key={product}>
+              {product}:{' '}
+              {links.map((link, i) => (
+                <span key={link.url}>
+                  {i > 0 && ' · '}
+                  <a className="underline underline-offset-4 hover:text-foreground" href={link.url}>{link.label}</a>
+                </span>
+              ))}
+            </p>
+          ))}
+          <div className="flex flex-wrap gap-x-4 gap-y-1 pt-2">
+            <span>© {new Date().getFullYear()} Fulllion Creative Works, LLC</span>
+            <Link className="underline underline-offset-4 hover:text-foreground" href="/">Home</Link>
+            <Link className="underline underline-offset-4 hover:text-foreground" href={COPYRIGHT_PAGE_PATH}>Copyright notices</Link>
+          </div>
         </div>
       </footer>
       <PaddleLoader />

@@ -10,6 +10,7 @@
 //      - loads Paddle.js v2 (it doesn't if NEXT_PUBLIC_PADDLE_CLIENT_TOKEN was missing or
 //        wrong at build time, which would leave customers on a page with no checkout);
 //      - shows the LLC line and the contact email, and tells search engines not to index it;
+//      - links Waypoint VTT's and Pocket Tabs' Terms, Privacy and Refunds pages;
 //      - includes no Firebase Analytics (the home page must, so this can't pass by accident).
 //
 // Run: npm run build, then npm run check:pay   (exits 1 on any failure, logging each step)
@@ -26,6 +27,10 @@ const PAY_HTML = path.join(BUILT_APP_DIR, 'pay.html');
 const PAY_MANIFEST = path.join(BUILT_APP_DIR, 'pay', 'page_client-reference-manifest.js');
 const HOME_MANIFEST = path.join(BUILT_APP_DIR, '(site)', 'page_client-reference-manifest.js');
 const ANALYTICS_MODULE = 'firebase-analytics';
+// Each product's policy pages, which the footer must link (the page sells nothing itself).
+const POLICY_URLS = ['waypointvtt.com', 'pocket-tabs.com'].flatMap((host) =>
+  ['terms', 'privacy', 'refunds'].map((page) => `https://${host}/${page}`),
+);
 
 const failures = [];
 function check(ok, label) {
@@ -76,6 +81,8 @@ async function checkBuiltPage() {
   check(html.includes('Fulllion Creative Works, LLC'), 'names Fulllion Creative Works, LLC');
   check(html.includes(`mailto:${LLC_CONTACT_EMAIL}`), `links the contact email ${LLC_CONTACT_EMAIL}`);
   check(/name="robots" content="noindex/.test(html), 'tells search engines not to index it');
+  // Written out here, not imported, so a mistaken edit to PRODUCT_POLICIES is caught.
+  for (const url of POLICY_URLS) check(html.includes(`href="${url}"`), `links ${url}`);
 
   const payManifest = await readBuilt(PAY_MANIFEST);
   const homeManifest = await readBuilt(HOME_MANIFEST);

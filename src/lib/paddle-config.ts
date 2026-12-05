@@ -25,6 +25,30 @@ export const PAY_PAGE_PATH = '/pay';
 /** Where customers write when the payment window doesn't open. */
 export const LLC_CONTACT_EMAIL = 'fulllion@fulllioncreativeworks.com';
 
+/**
+ * The products /pay takes payment for, with their own policy pages. The page sells nothing
+ * itself, so it links each product's Terms, Privacy and Refunds instead of LLC-level pages.
+ * All six URLs were checked live on 2026-12-04.
+ */
+export const PRODUCT_POLICIES = [
+  {
+    product: 'Waypoint VTT',
+    links: [
+      { label: 'Terms', url: 'https://waypointvtt.com/terms' },
+      { label: 'Privacy', url: 'https://waypointvtt.com/privacy' },
+      { label: 'Refunds', url: 'https://waypointvtt.com/refunds' },
+    ],
+  },
+  {
+    product: 'Pocket Tabs',
+    links: [
+      { label: 'Terms', url: 'https://pocket-tabs.com/terms' },
+      { label: 'Privacy', url: 'https://pocket-tabs.com/privacy' },
+      { label: 'Refunds', url: 'https://pocket-tabs.com/refunds' },
+    ],
+  },
+] as const;
+
 export type PaddleEnvironment = 'sandbox' | 'production';
 
 export type PaddleSetup =
