@@ -25,6 +25,10 @@ export function HeroSection() {
               <p data-intro="" style={step(1)} className="max-w-[600px] text-muted-foreground md:text-xl">
                 I'm Fulllion, a web tinkerer, software fiddler, and game dev enthusiast. I thrive at the intersection of design and technology, transforming complex problems into elegant solutions with a systems-curious mindset.
               </p>
+              {/* How the software gets built, in Fulllion's approved wording. It covers code only, not art or writing. */}
+              <p data-intro="" style={step(1)} className="max-w-[600px] text-muted-foreground md:text-xl">
+                I design each product, write the specs, and direct AI coding tools to build it (Claude Code now, Google Antigravity before it). Then I test, fix, ship the releases and keep them running.
+              </p>
             </div>
             <div data-intro="" style={step(2)} className="flex flex-col gap-2 min-[400px]:flex-row">
               <Magnetic>

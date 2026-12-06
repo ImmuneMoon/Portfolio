@@ -42,11 +42,11 @@ const initialProjects: Project[] = [
     demoButtonText: 'GitHub Pages'
   },
   {
-    name: 'Waypoint',
-    description: 'A portable desktop companion for tabletop RPG campaigns. Features linked data maps, hex-grid play maps with tokens and scene art, planners, and peer-to-peer multiplayer so a GM can host and players join with a room code. Players can join from their own copy or a web browser. Built on Electron.',
+    name: 'Waypoint VTT™',
+    description: 'A portable desktop companion for tabletop RPG campaigns. Features linked data maps, hex-grid play maps with tokens and scene art, planners, and peer-to-peer multiplayer so a GM can host and players join with a room code. Players can join from their own copy or a web browser. Built on Electron. Created by Nucleus Studio™, developed and published by Fulllion Creative Works, LLC.',
     image: '/images/waypoint.png',
     tags: ['Electron', 'JavaScript', 'WebRTC', 'P2P', 'Desktop App', 'Inno'],
-    // Waypoint's own site, not GitHub: the repo is going private and the app downloads only from the site.
+    // Waypoint VTT's own site, not GitHub: the repo is going private and the app downloads only from the site.
     links: [
       {
         url: 'https://waypointvtt.com/',
