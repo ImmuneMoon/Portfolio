@@ -41,20 +41,22 @@ export const metadata: Metadata = {
     siteName: siteTitle,
     title: siteTitle,
     description: siteDescription,
+    // Link preview for LinkedIn, Slack, Discord and others, built by scripts/make-og-image.mjs.
+    // 1200x630 is the size they show as a large card.
     images: [
       {
-        url: '/images/portrait.png',
-        width: 512,
-        height: 512,
-        alt: 'Fulllion Creative Works',
+        url: '/images/og-image.png',
+        width: 1200,
+        height: 630,
+        alt: 'Fulllion Creative Works: web and desktop apps, browser extensions, and technical guides.',
       },
     ],
   },
   twitter: {
-    card: 'summary',
+    card: 'summary_large_image',
     title: siteTitle,
     description: siteDescription,
-    images: ['/images/portrait.png'],
+    images: ['/images/og-image.png'],
   },
   robots: {
     index: true,
