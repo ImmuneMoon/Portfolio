@@ -66,6 +66,8 @@ Paddle's default payment link is where its card-update and failed-payment emails
 - Only on Fulllion's word. Change the link in one step from the old page to this one; never leave it empty, or Paddle refuses transactions (`transaction_default_checkout_url_not_set`).
 - After any switch, tell the Pocket Tabs session and the Waypoint website coordinator.
 
+**Done 2026-12-08.** Paddle approved `pay.fulllioncreativeworks.com` (Checkout and Apple Pay). A real, unpaid Pocket Tabs Plus transaction opened from `?_ptxn=` here, the page named only Pocket Tabs™, and closing the checkout showed the closed message. On Fulllion's word, the live default payment link was changed in one step from `https://waypointvtt.com/pay` to `https://pay.fulllioncreativeworks.com`. Both sessions were told.
+
 ## Local preview
 
 `python -m http.server 9010 --directory pay-site/public`, then open http://localhost:9010 for the store view, or http://localhost:9010/?_ptxn=test for the payment view. Without a token, the console says Paddle isn't set up. That's expected.
