@@ -1,0 +1,69 @@
+/* pay.fulllioncreativeworks.com: plain, readable, light and dark. System fonts only, so the
+   page loads nothing from other sites except Paddle.js. */
+
+:root {
+  color-scheme: light dark;
+  --bg: #f6f5f8;
+  --text: #2b2236;
+  --muted: #5f5a66;
+  --line: #ddd8e3;
+  --accent: #5b1a99;
+  --card: #ffffff;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #17171a;
+    --text: #f5f5f5;
+    --muted: #a8a3ad;
+    --line: #34323a;
+    --accent: #c39af2;
+    --card: #1f1f24;
+  }
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+main, footer { max-width: 44rem; margin: 0 auto; padding: 0 1rem; }
+h1 { font-size: 2rem; line-height: 1.2; margin: 3rem 0 1rem; }
+h2 { font-size: 1.35rem; margin: 0 0 0.5rem; }
+a { color: var(--accent); text-underline-offset: 3px; }
+p { margin: 0 0 1rem; }
+
+/* Only one view shows: the head script sets data-view="payment" for payment links. */
+.payment-view { display: none; }
+:root[data-view="payment"] .payment-view { display: block; }
+:root[data-view="payment"] .store-view { display: none; }
+
+.seller { margin: 3rem 0 0; color: var(--muted); font-weight: 600; }
+.payment-view h1 { margin-top: 0.25rem; }
+.payment-product { border-top: 1px solid var(--line); padding-top: 1rem; margin-top: 1.5rem; }
+.help { color: var(--muted); margin-top: 1.5rem; }
+
+article, .contact {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 1.25rem 1.25rem 1rem;
+  margin: 0 0 1.25rem;
+}
+.prices { border-collapse: collapse; margin: 0 0 0.75rem; }
+.prices caption { text-align: left; font-weight: 600; padding-bottom: 0.25rem; }
+.prices th, .prices td { text-align: left; padding: 0.2rem 1.25rem 0.2rem 0; }
+.prices th { font-weight: 500; color: var(--muted); }
+.more { margin-bottom: 0.5rem; }
+.policies { color: var(--muted); font-size: 0.9rem; }
+
+footer {
+  border-top: 1px solid var(--line);
+  margin-top: 2rem;
+  padding-top: 1rem;
+  padding-bottom: 2rem;
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+address { font-style: normal; margin-bottom: 0.5rem; }

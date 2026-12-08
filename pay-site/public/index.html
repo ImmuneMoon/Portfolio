@@ -1,0 +1,123 @@
+<!doctype html>
+<!--
+  pay.fulllioncreativeworks.com: the Paddle account's neutral payments page.
+
+  Two views on one page (see pay-site/README.md):
+  - Store view, for visitors without a payment link (and Paddle's domain review): both
+    products, their prices, their policies, the LLC's address and Paddle's reseller notice.
+  - Payment view, for customers from a Paddle email (?_ptxn=): no catalog. Paddle.js opens
+    that transaction's checkout by itself; pay.js then names only that customer's product.
+
+  Paddle Retain needs Paddle.js and Paddle.Initialize in this plain HTML, so both are here
+  and not in a bundle. The page needs no query parameters to load, never redirects and
+  needs no sign-in. No analytics.
+
+  DRAFT WORDING: every visible line goes to the Marketing session, then Fulllion approves it.
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fulllion Creative Works, LLC: payments</title>
+  <meta name="description" content="Prices, policies and payments for Pocket Tabs™ and Waypoint VTT™, sold through Paddle by Fulllion Creative Works, LLC.">
+  <link rel="stylesheet" href="/styles.css">
+  <script>
+    // Pick the view before the page paints, so a customer with a payment link never sees
+    // the catalog flash past. A link from Paddle's emails carries ?_ptxn=<transaction>.
+    if (new URLSearchParams(location.search).get('_ptxn')) document.documentElement.dataset.view = 'payment';
+  </script>
+</head>
+<body>
+  <!-- ==================== Payment view (only with ?_ptxn=) ==================== -->
+  <main id="payment-view" class="payment-view">
+    <p class="seller">Fulllion Creative Works, LLC</p>
+    <h1>Secure payment</h1>
+    <p data-stage="waiting">Your payment window should open in a moment.</p>
+    <p data-stage="open" hidden>Your payment window is open. Finish there, or close it to come back here.</p>
+    <p data-stage="done" hidden>That's paid. Paddle emails your receipt.</p>
+    <p data-stage="closed" hidden>The payment window closed before payment went through. Use the link in your email again to reopen it.</p>
+    <!-- Filled in by pay.js once Paddle says which product this payment is for. -->
+    <section id="payment-product" class="payment-product" hidden>
+      <p>This payment is for <strong class="product-name"></strong>.</p>
+      <nav class="policies"></nav>
+    </section>
+    <p class="help">If no payment window opens, use the link in your email again, or write to us at <a href="mailto:fulllion@fulllioncreativeworks.com">fulllion@fulllioncreativeworks.com</a>.</p>
+  </main>
+
+  <!-- ==================== Store view (no ?_ptxn=) ==================== -->
+  <main id="store-view" class="store-view">
+    <header>
+      <h1>Fulllion Creative Works, LLC</h1>
+      <p>We make two apps, Pocket Tabs™ and Waypoint VTT™, and sell their paid plans through Paddle. Here's what each one costs.</p>
+    </header>
+
+    <!--
+      PRICES: this block is the one place to change them. check-pay-site.mjs compares each
+      data-price with the product's live pricing page, so a stale price fails the check.
+      data-paddle-match is the lowercase phrase in the product's Paddle product names; pay.js
+      uses it to name the right product in the payment view.
+    -->
+    <article data-product="pocket-tabs" data-paddle-match="pocket tabs" data-pricing-url="https://pocket-tabs.com/pricing">
+      <h2>Pocket Tabs™</h2>
+      <p>Save your open tabs with tags, and find them again when you need them. Pocket Tabs is free. Plus is the paid plan, and you get it from inside the app once you've signed in.</p>
+      <table class="prices">
+        <caption>Pocket Tabs Plus</caption>
+        <tr><th scope="row">Yearly</th><td data-price="$12 a year">$12 a year</td></tr>
+        <tr><th scope="row">Monthly</th><td data-price="$1.99 a month">$1.99 a month</td></tr>
+      </table>
+      <p class="more"><a href="https://pocket-tabs.com/pricing">What Plus includes</a></p>
+      <nav class="policies">Pocket Tabs: <a href="https://pocket-tabs.com/terms">Terms</a> · <a href="https://pocket-tabs.com/privacy">Privacy</a> · <a href="https://pocket-tabs.com/refunds">Refunds</a></nav>
+    </article>
+
+    <article data-product="waypoint-vtt" data-paddle-match="waypoint" data-pricing-url="https://waypointvtt.com/pricing">
+      <h2>Waypoint VTT™</h2>
+      <p>A desktop app for running tabletop RPG campaigns, free to download and free to keep. The paid plans cover what runs on our servers, like playing in a browser and keeping campaigns in the cloud. They go on sale soon, at these prices.</p>
+      <table class="prices">
+        <caption>Waypoint VTT plans (on sale soon)</caption>
+        <tr><th scope="row">Player</th><td data-price="$3 a month">$3 a month</td><td data-price="$30 a year">or $30 a year</td></tr>
+        <tr><th scope="row">GM</th><td data-price="$11 a month">$11 a month</td><td data-price="$110 a year">or $110 a year</td></tr>
+        <tr><th scope="row">GM Plus</th><td data-price="$17 a month">$17 a month</td><td data-price="$170 a year">or $170 a year</td></tr>
+      </table>
+      <p class="more"><a href="https://waypointvtt.com/pricing">What each plan includes</a></p>
+      <nav class="policies">Waypoint VTT: <a href="https://waypointvtt.com/terms">Terms</a> · <a href="https://waypointvtt.com/privacy">Privacy</a> · <a href="https://waypointvtt.com/refunds">Refunds</a></nav>
+    </article>
+
+    <section class="contact">
+      <h2>Questions about an order</h2>
+      <p>Write to <a href="mailto:fulllion@fulllioncreativeworks.com">fulllion@fulllioncreativeworks.com</a>. Prices are in US dollars. Depending on where you live, tax is either included or added at checkout, and you see the total before you pay.</p>
+    </section>
+  </main>
+
+  <!-- ==================== Both views ==================== -->
+  <footer>
+    <p class="reseller">Our order process is conducted by our online reseller Paddle.com. Paddle.com is the Merchant of Record for all our orders. Paddle provides all customer service inquiries and handles returns.</p>
+    <address>Fulllion Creative Works, LLC, 136 W Dares Beach Rd STE 206, Prince Frederick, MD 20678</address>
+    <p>© 2026 Fulllion Creative Works, LLC</p>
+  </footer>
+
+  <!-- Paddle.js, in the plain HTML as Paddle Retain requires. -->
+  <script src="https://cdn.paddle.com/paddle/v2/paddle.js"></script>
+  <script>
+    // The live client-side token from Paddle > Developer tools > Authentication. It's public
+    // by design. Never put a secret API key ("pdl_...") here.
+    var PADDLE_CLIENT_TOKEN = 'live_REPLACE_WITH_CLIENT_TOKEN';
+
+    // Hand Paddle's checkout events to pay.js, which may load after them: queue each one,
+    // and also fire it as an "fcw-paddle" event for when pay.js is already listening.
+    function forwardPaddleEvent(event) {
+      (window.fcwPaddleEvents = window.fcwPaddleEvents || []).push(event);
+      window.dispatchEvent(new CustomEvent('fcw-paddle', { detail: event }));
+    }
+
+    if (!window.Paddle) {
+      console.error('Paddle.js did not load, so payment links cannot open a checkout.');
+    } else if (!/^live_/.test(PADDLE_CLIENT_TOKEN) || /REPLACE/.test(PADDLE_CLIENT_TOKEN)) {
+      console.error('Paddle is not set up: the live client-side token is missing.');
+    } else {
+      // With ?_ptxn= in the address, Paddle.js opens that checkout by itself.
+      Paddle.Initialize({ token: PADDLE_CLIENT_TOKEN, eventCallback: forwardPaddleEvent });
+    }
+  </script>
+  <script type="module" src="/pay.js"></script>
+</body>
+</html>
