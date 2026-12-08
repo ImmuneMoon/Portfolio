@@ -45,7 +45,7 @@ It runs the payment view tests and confirms the page's required lines, policy li
 
 ## Deploying
 
-The live client-side token goes in `PADDLE_CLIENT_TOKEN` in `public/index.html`. Fulllion makes it in Paddle → Developer tools → Authentication → Client-side tokens. It starts `live_` and is public by design. Never a secret API key (`pdl_...`).
+The live client-side token goes in `PADDLE_CLIENT_TOKEN` in `public/index.html`. Fulllion makes it in the live Paddle account under Settings → Authentication, on the Client-side tokens tab (older notes say Developer tools). His Paddle guide, section 3.3, has the steps. It starts `live_` and is public by design. Never a secret API key (`pdl_...`).
 
 ```
 node pay-site/check-pay-site.mjs --release
