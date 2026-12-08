@@ -30,6 +30,8 @@ Prices live only in the store view's `<article>` blocks in `public/index.html`, 
 
 ## Wording
 
+Paddle refused the root domain, fulllioncreativeworks.com, on 2026-12-05 under its Acceptable Use Policy. It classed the site as "IT Services or Software Development Services" and "Personal Website". A subdomain may get the same review, so this page must read only as a seller of two software products: a short seller line, then the products, prices and policies. No portfolio, freelance or services wording, and no links back into the portfolio. The check enforces both. If Paddle refuses the subdomain anyway, the fallback is a separate neutral domain (about $10 to $20 a year, Fulllion's call) serving this same folder.
+
 Every visible line is a draft until the Marketing session reviews it against the Marketing Voice Guide and Fulllion approves it. Rules: no legal name, use the LLC; no mention of Nucleus (Pocket Tabs isn't a Nucleus product); the address always says "STE", never PMB; Paddle's merchant-of-record sentence stays word for word. The policy wording isn't legal advice.
 
 ## Check
@@ -55,6 +57,14 @@ This deploys only this page. The portfolio itself still deploys with `firebase d
 ## Custom domain
 
 The domain is registered at Squarespace, but its DNS is on Cloudflare. In the Firebase console go to Hosting, choose site `fcw-pay`, then Add custom domain and enter `pay.fulllioncreativeworks.com`. Firebase lists the records to add. Add them in Cloudflare DNS with the proxy turned off ("DNS only", grey cloud), so Firebase can issue the certificate. Then submit the subdomain in Paddle → Website approval.
+
+## Making it the default payment link
+
+Paddle's default payment link is where its card-update and failed-payment emails send customers, for every product. Waypoint VTT's own checkouts set their own URL, so switching doesn't change them. Rules for the switch:
+
+- Only after this subdomain shows "Checkout approved" in Paddle, the live token is deployed and a `?_ptxn=` link has been seen opening a checkout here.
+- Only on Fulllion's word. Change the link in one step from the old page to this one; never leave it empty, or Paddle refuses transactions (`transaction_default_checkout_url_not_set`).
+- After any switch, tell the Pocket Tabs session and the Waypoint website coordinator.
 
 ## Local preview
 

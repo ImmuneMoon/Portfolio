@@ -7,6 +7,8 @@
 //      contact email, both products by name and each product's Terms, Privacy and Refunds.
 //   3. Nothing breaks Retain's rules or the studio's: no redirect of any kind, no mention of
 //      Nucleus (Pocket Tabs is not a Nucleus product), and the payment view hides the store.
+//      No portfolio, freelance or services wording and no links into the portfolio, since
+//      Paddle refused the root domain as a personal / IT-services site.
 //   4. Each price on the page still matches the product's live pricing page, and every
 //      policy link answers 200. (Needs the internet.)
 //   5. With --release: the live client-side token is filled in. Run this before deploying.
@@ -47,6 +49,10 @@ const FORBIDDEN = [
   ['no meta refresh', /http-equiv\s*=\s*["']?refresh/i],
   ['no script redirect', /location\s*\.\s*(replace|assign)\s*\(|location(\.href)?\s*=[^=]/],
   ['no PMB in the address', /\bPMB\b/],
+  // Paddle refused the root domain as a personal / IT-services site (2026-12-05). This page
+  // must read only as a seller of two software products.
+  ['no portfolio or freelance wording', /portfolio|freelanc|hire me|web develop|website (design|development)|services I offer/i],
+  ['no links back into the portfolio', /href="https?:\/\/(www\.)?fulllioncreativeworks\.com/i],
 ];
 
 const failures = [];
@@ -95,7 +101,10 @@ async function checkLiveSites(html) {
   for (const [, url, body] of articles) {
     let live = '';
     try {
-      live = pageText(await (await fetch(url)).text());
+      const raw = await (await fetch(url)).text();
+      // Visible text, plus the page's script data: a price behind a Monthly/Yearly toggle
+      // (waypointvtt.com's yearly prices) is only in that data, where "$" is written "$$".
+      live = `${pageText(raw)} ${raw.replace(/\$\$/g, '$')}`;
     } catch (error) {
       check(false, `can fetch ${url} (${error.message})`);
       continue;
