@@ -9,9 +9,10 @@
 //      Nucleus (Pocket Tabs is not a Nucleus product), and the payment view hides the store.
 //      No portfolio, freelance or services wording and no links into the portfolio, since
 //      Paddle refused the root domain as a personal / IT-services site.
-//   4. Each price on the page still matches the product's live pricing page, a product this
-//      page calls "on sale soon" still isn't open on its own site, and every policy link
-//      answers 200. (Needs the internet.)
+//      No "on sale soon" either: both products' plans are on sale (Waypoint's since
+//      2026-12-10), and a page that says otherwise turns buyers away.
+//   4. Each price on the page still matches the product's live pricing page, and every
+//      policy link answers 200. (Needs the internet.)
 //   5. With --release: the live client-side token is filled in. Run this before deploying.
 //
 // Run: node pay-site/check-pay-site.mjs [--release]   (exits 1 on any failure, logging each step)
@@ -57,11 +58,9 @@ const FORBIDDEN = [
   // Paddle refused the root domain as a personal / IT-services site (2026-12-05). This page
   // must read only as a seller of two software products.
   ['no portfolio or freelance wording', /portfolio|freelanc|hire me|web develop|website (design|development)|services I offer/i],
+  ['no "on sale soon" wording (both products are on sale)', /on sale soon|coming soon|not (yet )?on sale|aren.t open yet/i],
   ['no links back into the portfolio', /href="https?:\/\/(www\.)?fulllioncreativeworks\.com/i],
 ];
-
-/** How a product's pricing page says its plans can't be bought yet. */
-const NOT_OPEN_YET = /aren(’|'|&#x27;|&#39;)?t open yet|not open yet|on sale soon|nothing can be bought yet/i;
 
 const failures = [];
 function check(ok, label) {
@@ -119,11 +118,6 @@ async function checkLiveSites(html) {
     }
     for (const [, price] of body.matchAll(/data-price="([^"]+)"/g)) {
       check(live.includes(price), `${url} still says "${price}"`);
-    }
-    // While this page says a product's plans are "on sale soon", the product's own pricing
-    // page must still say they aren't open; the day they open, this page needs new wording.
-    if (/on sale soon/i.test(body)) {
-      check(NOT_OPEN_YET.test(live), `${url} still says plans aren't open (this page says "on sale soon")`);
     }
   }
 
