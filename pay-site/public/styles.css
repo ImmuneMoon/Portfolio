@@ -43,6 +43,20 @@ p { margin: 0 0 1rem; }
 .payment-view h1 { margin-top: 0.25rem; }
 .payment-product { border-top: 1px solid var(--line); padding-top: 1rem; margin-top: 1.5rem; }
 .help { color: var(--muted); margin-top: 1.5rem; }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.25rem; margin: 1rem 0 0; }
+.actions:not(:has(:not([hidden]))) { display: none; }
+.reopen {
+  font: inherit;
+  font-weight: 600;
+  color: #fff;
+  background: var(--accent);
+  border: 0;
+  border-radius: 8px;
+  padding: 0.6rem 1.1rem;
+  cursor: pointer;
+}
+@media (prefers-color-scheme: dark) { .reopen { color: #17171a; } }
+.reopen:focus-visible, .back:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 
 article, .contact {
   background: var(--card);

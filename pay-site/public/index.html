@@ -35,7 +35,13 @@
     <p data-stage="waiting">Your payment window should open in a moment.</p>
     <p data-stage="open" hidden>Your payment window is open. Finish there, or close it to come back here.</p>
     <p data-stage="done" hidden>That's paid. Paddle emails your receipt.</p>
-    <p data-stage="closed" hidden>The payment window closed before payment went through. Use the link in your email again to reopen it.</p>
+    <p data-stage="closed" hidden>The payment window closed before payment went through. You can reopen it here, or use the link in your email.</p>
+    <p data-stage="unavailable" hidden>This payment link can't be opened any more. It may have expired or already been paid, so use the newest link in your email.</p>
+    <!-- Shown by pay.js after an unpaid checkout is closed; reopens the same transaction. -->
+    <p class="actions">
+      <button type="button" id="reopen-checkout" class="reopen" hidden>Reopen the payment window</button>
+      <a id="back-to-product" class="back" hidden>Back to <span class="product-name"></span></a>
+    </p>
     <!-- Filled in by pay.js once Paddle says which product this payment is for. -->
     <section id="payment-product" class="payment-product" hidden>
       <p>This payment is for <strong class="product-name"></strong>.</p>
@@ -55,9 +61,10 @@
       PRICES: this block is the one place to change them. check-pay-site.mjs compares each
       data-price with the product's live pricing page, so a stale price fails the check.
       data-paddle-match is the lowercase phrase in the product's Paddle product names; pay.js
-      uses it to name the right product in the payment view.
+      uses it to name the right product in the payment view. data-site is where that
+      product's "Back to" link goes.
     -->
-    <article data-product="pocket-tabs" data-paddle-match="pocket tabs" data-pricing-url="https://pocket-tabs.com/pricing">
+    <article data-product="pocket-tabs" data-paddle-match="pocket tabs" data-site="https://pocket-tabs.com/" data-pricing-url="https://pocket-tabs.com/pricing">
       <h2>Pocket Tabs™</h2>
       <p>Save your open tabs in groups and get them back on any device you sign in on. Pocket Tabs is free. Plus is the paid plan, and you get it from inside the app once you've signed in.</p>
       <table class="prices">
@@ -69,7 +76,7 @@
       <nav class="policies">Pocket Tabs: <a href="https://pocket-tabs.com/terms">Terms</a> · <a href="https://pocket-tabs.com/privacy">Privacy</a> · <a href="https://pocket-tabs.com/refunds">Refunds</a></nav>
     </article>
 
-    <article data-product="waypoint-vtt" data-paddle-match="waypoint" data-pricing-url="https://waypointvtt.com/pricing">
+    <article data-product="waypoint-vtt" data-paddle-match="waypoint" data-site="https://waypointvtt.com/" data-pricing-url="https://waypointvtt.com/pricing">
       <h2>Waypoint VTT™</h2>
       <p>A desktop app for running tabletop RPG campaigns, free to download and free to keep. The paid plans cover what runs on our servers, like playing in a browser and keeping campaigns in the cloud.</p>
       <table class="prices">

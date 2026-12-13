@@ -13,7 +13,9 @@
 //      2026-12-10), and a page that says otherwise turns buyers away.
 //   4. Each price on the page still matches the product's live pricing page, and every
 //      policy link answers 200. (Needs the internet.)
-//   5. With --release: the live client-side token is filled in. Run this before deploying.
+//   5. The reopen button and back link exist, and the page opens a checkout only in
+//      pay.js's reopenCheckout, with the same transaction ID, from that button.
+//   6. With --release: the live client-side token is filled in. Run this before deploying.
 //
 // Run: node pay-site/check-pay-site.mjs [--release]   (exits 1 on any failure, logging each step)
 
@@ -133,12 +135,33 @@ async function checkLiveSites(html) {
   }
 }
 
+/**
+ * After a customer closes an unpaid checkout, the page offers "Reopen the payment window"
+ * and a link back to their product. Paddle.js opens the ?_ptxn= checkout by itself, so the
+ * page may open a checkout in exactly one place: pay.js's reopenCheckout, with the same
+ * transaction ID, from the reopen button. A second call anywhere would open it twice.
+ */
+function checkReopen(html, payJs, viewJs) {
+  console.log('Reopen and back');
+  const opens = (text) => (text.match(/Checkout\s*\.\s*open\s*\(/g) ?? []).length;
+  check(opens(html) === 0 && opens(viewJs) === 0, 'index.html and pay-view.js never open a checkout');
+  check(opens(payJs) === 1, 'pay.js opens a checkout in exactly one place');
+  check(/function reopenCheckout\(transactionId\)[\s\S]*?Checkout\.open\(\{ transactionId \}\)/.test(payJs), 'that place reopens the same transaction ID');
+  check(/getElementById\('reopen-checkout'\)\?\.addEventListener\('click', \(\) => reopenCheckout\(transactionId\)\)/.test(payJs), 'only the reopen button calls it');
+  check(/<button type="button" id="reopen-checkout"[^>]*hidden>Reopen the payment window<\/button>/.test(html), 'reopen button, hidden until needed');
+  check(/<a id="back-to-product"[^>]*hidden>Back to <span class="product-name"><\/span><\/a>/.test(html), 'back link, hidden until needed');
+  for (const [key, site] of [['pocket-tabs', 'https://pocket-tabs.com/'], ['waypoint-vtt', 'https://waypointvtt.com/']]) {
+    check(new RegExp(`data-product="${key}"[^>]*data-site="${site}"`).test(html), `${key} goes back to ${site}`);
+  }
+}
+
 async function main() {
   const [html, css, js, viewJs] = await Promise.all(
     ['index.html', 'styles.css', 'pay.js', 'pay-view.js'].map((f) => readFile(path.join(PUBLIC_DIR, f), 'utf8')),
   );
   runLogicTests();
   await checkPageText(html, css, js + viewJs);
+  checkReopen(html, js, viewJs);
   await checkLiveSites(html);
   if (failures.length > 0) {
     console.error(`\nPay site check failed:\n- ${failures.join('\n- ')}`);
